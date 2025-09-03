@@ -1,0 +1,3 @@
+need to not read d records 
+need to check parsing of lines stock codes not seem right adjust postions to match 
+

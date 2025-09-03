@@ -1,0 +1,310 @@
+SMOKES INVENTORY MANAGEMENT SYSTEM - CHANGE LOG
+===============================================
+
+VERSION 1.4.2.0 - September 03, 2025
+----------------------------------
+COUNT SCREEN UPDATE AND CALCULATIONS :
+
+1- Removed toggle on count screen to add today's truck to the count now getting automatically when receiving is closed 
+2- Changed SQL Stored Procedure to get correct previous count for opening balance from prior day.
+
+
+
+VERSION 1.4.0.1 - August 29, 2025
+----------------------------------
+SYSTEM AND MAIN SCREEN  ENHANCEMENTS:
+
+1. VERSION INFO:
+- System update to pull version number for display on main screen
+- Version number now shown on main screen.
+- added logo and ico files 
+
+
+VERSION 1.4.0.0 - August 29, 2025
+----------------------------------
+BUG FIX:
+
+1. PACKS REMAINING ISSUE:
+   - Getting wrong number for Opening count issue now resolved updated logic to get correct number
+
+
+
+VERSION 1.3.0.0 - August 27, 2025
+-----------------------------------
+SECURITY AND USER INTERFACE PACKS REMAINING ISSUE:
+
+1. AUTO-LOGOUT SECURITY FEATURE:
+   - Implemented 10-minute automatic logout for inactive users
+   - Added visual countdown timer appearing in bottom-left corner when 60 seconds remain
+   - Blinking countdown effect in final 10 seconds for urgency
+   - Activity detection across all screens resets timer automatically
+   - Graceful logout with session expiration message and auto-redirect to login
+   - Enhanced security for unattended workstations
+   - Configurable timeout period (default: 600 seconds/10 minutes)
+
+2. OVER/SHORT SCREEN VISUAL ENHANCEMENTS:
+   - Dynamic background color coding: Red for shortages, Blue for overages, Green for exact matches
+   - Improved text contrast with white text on colored backgrounds
+   - Enhanced visual impact for shortage/overage detection
+   - Better user experience with clear color-coded warnings
+   - Professional appearance with semi-transparent backgrounds
+
+3. USER INTERFACE IMPROVEMENTS:
+   - BaseScreen class implementation for consistent functionality across all screens
+   - Improved focus management and user interaction tracking
+   - Enhanced button styling with proper color contrast
+   - Better visual hierarchy with color-coded information display
+   - Consistent styling across all application screens
+
+4. TECHNICAL STABILITY FIXES:
+   - Fixed datetime comparison errors between date and datetime objects
+   - Resolved TypeError in date comparisons throughout the application
+   - Improved error handling for date/time operations
+   - Enhanced canvas update mechanisms for proper UI refresh
+   - Fixed display issues with over/short screen data presentation
+
+5. LOGGING AND DEBUGGING ENHANCEMENTS:
+   - Added comprehensive logging for auto-logout events
+   - Enhanced debug output for user activity tracking
+   - Improved error reporting for UI operations
+   - Added performance monitoring for screen transitions
+   - Better diagnostic information for troubleshooting
+
+6. SECURITY IMPROVEMENTS:
+   - Automatic session management with inactivity detection
+   - Global activity timer reset across all user interactions
+   - Secure logout procedures with proper variable cleanup
+   - Enhanced protection against unauthorized access
+   - Activity logging for security audit trails
+
+TECHNICAL IMPROVEMENTS:
+- Implemented Clock-based timer system using Kivy's scheduling
+- Enhanced screen management with proper enter/exit handling
+- Improved canvas rendering with forced update mechanisms
+- Better memory management with proper event cleanup
+- Cross-screen activity detection and timer synchronization
+- Now creates System id and version number for system table 
+- Fixed stored procedure installation issues
+
+USER EXPERIENCE ENHANCEMENTS:
+- Non-intrusive countdown display that only appears when needed
+- Clear visual warnings with appropriate urgency indicators
+- Smooth transitions between screens with proper state management
+- Professional color scheme with high contrast for accessibility
+- Intuitive navigation with clear user feedback
+
+SECURITY FEATURES:
+- 10-minute automatic logout timer
+- Session expiration notifications
+- Activity-based timer reset
+- Secure credential cleanup on logout
+- Audit trail for login/logout events
+
+VERSION 1.2.0.0 - August 27, 2025
+-----------------------------------
+NEW FEATURES AND ENHANCEMENTS:
+
+1. INSTALLATION AND DEPLOYMENT IMPROVEMENTS:
+   - Created comprehensive PowerShell installation script (InstallSmokes.ps1)
+   - Added automated SQL Server Mixed Authentication Mode configuration
+   - Implemented automatic SQL Server service restart handling
+   - Added stored procedure creation for dailycount in STORESQL database
+   - Enhanced deployment package with automated setup capabilities
+   - Added desktop shortcut creation during installation
+   - Implemented comprehensive error handling and user feedback during setup
+
+2. DATABASE ENHANCEMENTS:
+   - Created dailycount stored procedure for automated POS data retrieval
+   - Added support for calculating sales, purchases, refunds, and damages
+   - Implemented effective date calculation logic for business day processing
+   - Enhanced invoice number retrieval from POS system
+   - Added opening balance calculation from previous day counts
+   - Implemented audit count tracking and retrieval
+
+3. OVER/SHORT DETECTION SYSTEM:
+   - Implemented OverShortScreen class for visual over/short reporting
+   - Added color-coded display (green for overage, red for shortage)
+   - Enhanced InsertCounts method to return over/short calculations
+   - Distinguished between regular counts and audit counts functionality
+   - Added comprehensive over/short information display
+   - Implemented automatic navigation to over/short screen when discrepancies detected
+
+4. VERSION CONTROL AND DOCUMENTATION:
+   - Added comprehensive change tracking system (changes.txt)
+   - Implemented version numbering in executable properties
+   - Added version_info.txt with detailed application metadata
+   - Enhanced deployment documentation and user guides
+   - Added build configuration tracking and requirements documentation
+
+5. SQL SERVER AUTHENTICATION IMPROVEMENTS:
+   - Implemented Mixed Authentication Mode support
+   - Added both Windows and SQL Server authentication methods
+   - Enhanced connection string flexibility for different environments
+   - Improved authentication error handling and user feedback
+   - Added automatic SQL login creation with proper security settings
+
+6. APPLICATION STABILITY ENHANCEMENTS:
+   - Fixed PowerShell script syntax errors and formatting issues
+   - Enhanced error handling for module installations
+   - Improved stored procedure creation with proper batch separation
+   - Added comprehensive logging throughout installation process
+   - Enhanced service management and restart capabilities
+
+7. DEPLOYMENT PACKAGE ENHANCEMENTS:
+   - Added changes.txt to executable deployment package
+   - Enhanced diagnostic tools and troubleshooting capabilities
+   - Improved configuration file management during deployment
+   - Added automated system requirement validation
+   - Enhanced cross-system compatibility testing
+
+TECHNICAL IMPROVEMENTS:
+- SQL Server stored procedure optimized for performance
+- Enhanced POS system integration with flexible date handling
+- Improved error recovery and fallback mechanisms
+- Added comprehensive installation logging and diagnostics
+- Enhanced security with proper SQL authentication configuration
+
+INSTALLATION FEATURES:
+- Automated SQL Server configuration and setup
+- Mixed authentication mode enabling
+- Stored procedure deployment and validation
+- Desktop shortcut creation
+- Comprehensive error reporting and recovery
+- Service management and restart handling
+
+VERSION 1.1.0.0 - April 27, 2025
+-----------------------------------
+MAJOR UPDATES AND BUG FIXES:
+
+1. DEVELOPMENT ENVIRONMENT FIXES:
+   - Fixed VS Code debugger error: "ModuleNotFoundError: No module named 'pydoc'"
+   - Updated .vscode/settings.json to use Python 3.13 explicitly
+   - Updated .vscode/launch.json for proper debugging configuration
+   - Resolved Python version conflicts between 3.10 and 3.13
+   - Fixed Python interpreter path configuration issues
+
+2. PYINSTALLER BUILD IMPROVEMENTS:
+   - Fixed "PermissionError: Access denied" when building executable
+   - Removed problematic Tree() directive that included .git folder
+   - Added comprehensive hidden imports for all dependencies
+   - Enhanced cross-PC compatibility with flexible ODBC driver detection
+   - Added support for multiple ODBC driver versions (17, 13, 11, SQL Server)
+   - Disabled console window for professional appearance (console=False)
+   - Fixed empty smokes.ini file copying issue in deployment
+   - Added UPX compression for optimized executable size
+
+3. DEPENDENCY MANAGEMENT:
+   - Added comprehensive KivyMD module imports and resources
+   - Fixed missing kivymd.icon_definitions module
+   - Added pyotp module and all cryptography dependencies
+   - Included all necessary data files (smokes.ini, KivyMD fonts/images)
+   - Enhanced pyodbc compatibility across different systems
+   - Added missing imports: pyodbc, configparser, decimal, uuid
+   - Fixed cryptography.fernet and related security modules
+
+4. DATABASE CONNECTION IMPROVEMENTS:
+   - Fixed global variable scope issues with storeDB and host connections
+   - Added proper error handling for None database connections
+   - Improved connection retry logic and error reporting
+   - Fixed AttributeError: 'NoneType' object has no attribute 'cursor'
+   - Enhanced database connection validation and fallback mechanisms
+   - Fixed syntax error: "name 'storeDB' is used prior to global declaration"
+   - Added global declarations at module level for proper scope management
+
+5. APPLICATION FUNCTIONALITY ENHANCEMENTS:
+   - Added Over/Short Detection Screen (OverShortScreen class)
+   - Implemented automatic over/short calculation and display
+   - Added color-coded messaging (green for overage, red for shortage)
+   - Enhanced user feedback with detailed over/short information
+   - Improved audit count functionality (resets over/short values)
+   - Fixed InsertCounts to return over/short calculation results
+   - Distinguished between regular counts (show over/short) and audit counts (direct to menu)
+
+6. USER INTERFACE IMPROVEMENTS:
+   - Enhanced error messaging and user feedback
+   - Added professional styling with consistent color schemes
+   - Improved focus management and tab navigation
+   - Added loading spinners for long operations
+   - Enhanced OTP validation with proper error handling
+   - Fixed TOTP AttributeError: 'NoneType' object has no attribute 'verify'
+   - Added comprehensive error screens for database connection failures
+
+7. LOGGING AND DEBUGGING:
+   - Improved Logger implementation throughout application
+   - Added comprehensive error logging for troubleshooting
+   - Enhanced debug output for database operations
+   - Added performance monitoring for sync operations
+   - Created diagnostic batch files for deployment troubleshooting
+
+8. DEPLOYMENT ENHANCEMENTS:
+   - Created comprehensive deployment package structure
+   - Added diagnostic tools (run_debug.bat, setup.bat)
+   - Included detailed README.txt for installation guidance
+   - Added automated system requirement checking
+   - Enhanced configuration file management
+   - Created deployment folder with all necessary components
+
+9. SECURITY AND STABILITY:
+   - Improved TOTP (Time-based One-Time Password) error handling
+   - Enhanced cryptographic key management with Fernet encryption
+   - Added proper exception handling throughout application
+   - Improved input validation and sanitization
+   - Fixed get_key() function database dependency issues
+
+10. CODE QUALITY IMPROVEMENTS:
+    - Fixed syntax errors and variable naming inconsistencies
+    - Improved function documentation and comments
+    - Enhanced code organization and modularity
+    - Added proper type checking and validation
+    - Fixed variable scope issues in Login, get_access, and get_key functions
+    - Cleaned up import statements and dependencies
+
+11. FUTURE ENHANCEMENTS PLANNED:
+    - Alert system for over/short values exceeding configurable limits (TODO)
+    - Enhanced notification system for management alerts
+    - Configurable thresholds in smokes.ini file
+    - Email/SMS notification capabilities
+
+TECHNICAL NOTES:
+- Application now builds successfully with Python 3.13
+- Executable size optimized with UPX compression
+- Compatible with Windows 10/11 systems
+- Requires ODBC Driver 17 (or compatible version) for SQL Server
+- All database operations include proper transaction management
+- Flexible ODBC driver detection supports multiple SQL Server driver versions
+
+KNOWN ISSUES RESOLVED:
+- Fixed module import errors in packaged executable
+- Resolved database connection timeout issues
+- Fixed UI freezing during sync operations
+- Eliminated console window appearing with executable
+- Fixed empty configuration file deployment issue
+- Resolved Python version conflicts in development environment
+
+DEPLOYMENT REQUIREMENTS:
+- Windows 10/11 (64-bit)
+- ODBC Driver 17 for SQL Server (or compatible: 13, 11, SQL Server)
+- Visual C++ Redistributable 2015-2022
+- Network access to SQL Server databases
+- Properly configured smokes.ini file with encrypted credentials
+
+BUILD CONFIGURATION:
+- Python 3.13.3 (recommended)
+- PyInstaller with custom spec file
+- KivyMD and Kivy frameworks
+- Cryptography for secure credential storage
+- PYOTP for two-factor authentication
+
+INSTALLATION REQUIREMENTS:
+- PowerShell execution policy allowing script execution
+- Administrative privileges for SQL Server configuration
+- Network connectivity to SQL Server instances
+- ODBC drivers and Visual C++ redistributables
+
+VERSION 1.0.0.0 - Initial Release
+---------------------------------
+- Initial application framework
+- Basic login and authentication system
+- Core inventory counting functionality
+- Database connectivity implementation
+- Basic user interface design
